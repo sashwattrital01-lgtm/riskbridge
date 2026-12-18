@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "RiskBridge: SME Credit Risk and Decision Engine"
+abstract: "A reproducible credit-risk system that turns a public SBA 7(a) loan book into calibrated probability of default, expected loss, cutoff policy, reason codes, and an access audit."
+authors:
+  - name: "RiskBridge Project"
+version: 0.2.0
+repository-code: "https://github.com/sashwattrital01-lgtm/riskbridge"
+date-released: 2026-12-18
+license: MIT
+keywords:
+  - credit risk
+  - SME finance
+  - probability of default
+  - expected loss
+  - scorecard
+  - gradient boosting
+  - fairness audit
+references:
+  - type: dataset
+    title: "7(a) and 504 FOIA data"
+    authors:
+      - name: "U.S. Small Business Administration"
+    year: 2026
+    publisher:
+      name: "U.S. Small Business Administration"
+    url: "https://data.sba.gov/dataset/7a-504-foia"

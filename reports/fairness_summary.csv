@@ -1,0 +1,6 @@
+segment,min_group,max_group,disparate_impact_ratio
+amount_band,Q4 largest,Q1 smallest,0.9180046947494696
+business_age,Startup,5+ years,0.9187654117586064
+region,Territories,West,0.7968545250254014
+sector,Agriculture,Finance and insurance,0.6331623492287868
+term_band,<=3 years,5-7 years,0.048579674456766135

@@ -1,0 +1,3 @@
+model,approval_percentile,review_percentile,approve_through_pd,review_through_pd,auto_approved,pending,declined,pending_amount
+Scorecard (WOE logistic),70,75,0.01997780244173141,0.035398230088495575,74262,6527,22482,1834762700.0
+Gradient boosting,70,75,0.009852216748768473,0.0225,75831,5588,21852,2223750100.0

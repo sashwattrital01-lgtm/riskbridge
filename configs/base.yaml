@@ -1,0 +1,43 @@
+paths:
+  raw_data: data/raw/sba_7a_fy2010_2019.csv
+  processed_data: data/processed/loans.parquet
+  reports_dir: reports
+
+data:
+  source_url: https://data.sba.gov/dataset/7a-504-foia
+  # Temporal split. The model never sees a future fiscal year during fitting.
+  train_fy: [2010, 2013]
+  validation_fy: [2014, 2014]
+  test_fy: [2015, 2016]
+  min_term_months: 1
+  max_term_months: 300
+  min_amount: 1000
+  max_amount: 5000000
+  max_rate: 20.0
+
+model:
+  random_state: 42
+  gbm_max_iter: 350
+  gbm_learning_rate: 0.06
+  gbm_max_leaf_nodes: 31
+  gbm_min_samples_leaf: 40
+  gbm_l2: 1.0
+  scorecard_bins: 10
+  scorecard_min_iv: 0.02
+  scorecard_max_iv: 5.0
+  scorecard_c: 1.0
+
+decision:
+  # Gross loss given default (program view). The SBA guarantee is modeled
+  # separately as a lender-view sensitivity, not silently netted out.
+  lgd: 0.70
+  funding_rate: 0.04
+  servicing_rate: 0.01
+  origination_fee: 0.01
+  fixed_cost: 500.0
+  avg_balance_fraction: 0.55
+  # Primary risk appetite: approve 70% of applications. The 5% bad-rate
+  # policy is retained as a stricter sensitivity, not the headline.
+  target_bad_rate: 0.05
+  target_approval_rate: 0.70
+  el_budget: 0.04

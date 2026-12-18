@@ -1,0 +1,16 @@
+feature,psi,status
+processing_method,0.7094533419142184,shift
+guarantee_ratio,0.49531951640553284,shift
+initial_rate,0.11321693674719874,monitor
+business_age,0.051983488948452936,stable
+jobs_per_100k,0.04717898618123774,stable
+sector,0.026354971033412382,stable
+log_amount,0.020666903724497206,stable
+franchise,0.020611536780446773,stable
+revolver,0.013541304270488802,stable
+term_months,0.012975457839801,stable
+region,0.004561428657895711,stable
+fixed_rate,0.004550347678323678,stable
+business_type,0.0033309034860601423,stable
+collateral,0.00031777102649770724,stable
+model_score,0.014744053644078619,stable

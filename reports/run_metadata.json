@@ -1,0 +1,98 @@
+{
+  "generated_at": "2026-12-18T13:14:00+00:00",
+  "version": "0.2.0",
+  "source": "SBA 7(a) FOIA",
+  "source_url": "https://data.sba.gov/dataset/7a-504-foia",
+  "rows": 305972,
+  "train_rows": 159184,
+  "validation_rows": 43517,
+  "validation_calibration_rows": 21758,
+  "validation_policy_rows": 21759,
+  "test_rows": 103271,
+  "train_fy": [
+    2010,
+    2013
+  ],
+  "validation_fy": [
+    2014,
+    2014
+  ],
+  "test_fy": [
+    2015,
+    2016
+  ],
+  "target": "CHGOFF vs PIF",
+  "features": [
+    "log_amount",
+    "term_months",
+    "initial_rate",
+    "guarantee_ratio",
+    "jobs_per_100k",
+    "fixed_rate",
+    "collateral",
+    "revolver",
+    "franchise",
+    "business_age",
+    "business_type",
+    "processing_method",
+    "sector",
+    "region"
+  ],
+  "champion": "Gradient boosting",
+  "primary_policy": "Approval target: 70%",
+  "validation_auc": {
+    "Scorecard (WOE logistic)": 0.9071903234261991,
+    "Gradient boosting": 0.9670229668776704
+  },
+  "test_auc": 0.9623935093590489,
+  "test_auc_ci": [
+    0.9609140857338232,
+    0.9643201852318609
+  ],
+  "lgd": 0.7,
+  "config": {
+    "data": {
+      "source_url": "https://data.sba.gov/dataset/7a-504-foia",
+      "train_fy": [
+        2010,
+        2013
+      ],
+      "validation_fy": [
+        2014,
+        2014
+      ],
+      "test_fy": [
+        2015,
+        2016
+      ],
+      "min_term_months": 1,
+      "max_term_months": 300,
+      "min_amount": 1000,
+      "max_amount": 5000000,
+      "max_rate": 20.0
+    },
+    "model": {
+      "random_state": 42,
+      "gbm_max_iter": 350,
+      "gbm_learning_rate": 0.06,
+      "gbm_max_leaf_nodes": 31,
+      "gbm_min_samples_leaf": 40,
+      "gbm_l2": 1.0,
+      "scorecard_bins": 10,
+      "scorecard_min_iv": 0.02,
+      "scorecard_max_iv": 5.0,
+      "scorecard_c": 1.0
+    },
+    "decision": {
+      "lgd": 0.7,
+      "funding_rate": 0.04,
+      "servicing_rate": 0.01,
+      "origination_fee": 0.01,
+      "fixed_cost": 500.0,
+      "avg_balance_fraction": 0.55,
+      "target_bad_rate": 0.05,
+      "target_approval_rate": 0.7,
+      "el_budget": 0.04
+    }
+  }
+}
